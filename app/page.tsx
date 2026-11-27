@@ -1,4 +1,5 @@
-import { MapPin, Phone } from "lucide-react";
+import { BookOpen, CalendarDays, Camera, ChefHat, Clock3, ExternalLink, Mail, MapPin, PartyPopper, Phone, TreeDeciduous, Utensils } from "lucide-react";
+import CursorCocina from "../components/cursor-cocina";
 import Carta from "../components/carta";
 import PanelesScroll from "../components/paneles-scroll";
 import Revelado from "../components/revelado";
@@ -25,6 +26,7 @@ export default function Portada() {
   return (
     <>
       <Revelado />
+      <CursorCocina />
       <PanelesScroll />
       <div className="bienvenida" aria-hidden="true">
         <div className="bienvenida-marca">
@@ -37,12 +39,12 @@ export default function Portada() {
         <div className="ancho cabecera-interior">
           <a href="#inicio" aria-label="La Roca, inicio"><Marca /></a>
           <nav className="cabecera-accesos" aria-label="Navegación principal">
-            <a href="#carta">Carta</a>
-            <a href="#espacios">El lugar</a>
-            <a href="#visita">Ubicación</a>
+            <a href="#carta"><BookOpen size={16} aria-hidden="true" />Carta</a>
+            <a href="#espacios"><TreeDeciduous size={16} aria-hidden="true" />El lugar</a>
+            <a href="#visita"><MapPin size={16} aria-hidden="true" />Ubicación</a>
           </nav>
           <div className="cabecera-acciones">
-            <a className="boton boton-contorno" href="#reservas">Reservar</a>
+            <a className="boton boton-contorno" href="#reservas"><CalendarDays size={16} aria-hidden="true" />Reservar</a>
             <MenuLateral mapa={mapa} telefono={telefono} />
           </div>
         </div>
@@ -58,13 +60,13 @@ export default function Portada() {
               <p className="portada-subtitulo">Restó &amp; Brasas</p>
               <p className="portada-intro">Cocina internacional, brasas y sabores paraguayos en Asunción.</p>
               <div className="acciones">
-                <a className="boton boton-claro" href="#carta">Explorá la carta</a>
-                <a className="enlace-editorial" href="#reservas">Reservá tu mesa</a>
+                <a className="boton boton-claro" href="#carta"><Utensils size={16} aria-hidden="true" />Explorá la carta</a>
+                <a className="enlace-editorial" href="#reservas"><CalendarDays size={16} aria-hidden="true" />Reservá tu mesa</a>
               </div>
             </div>
             <div className="portada-pie">
               <a href={mapa} target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden="true" /> Bulnes 780, Asunción</a>
-              <span>Imágenes ilustrativas</span>
+              <span className="nota-portada"><Camera size={15} aria-hidden="true" /> Imágenes ilustrativas</span>
             </div>
           </div>
         </section>
@@ -73,6 +75,7 @@ export default function Portada() {
         <section className="seccion carta panel-scroll" aria-labelledby="carta-titulo">
           <div className="ancho dos-columnas">
             <div className="seccion-texto" data-revelar>
+              <Utensils className="icono-seccion" size={30} aria-hidden="true" />
               <h2 id="carta-titulo">La carta</h2>
               <p className="introduccion">De la parrilla a la mesa, con entradas para compartir, pastas y postres.</p>
               <Carta />
@@ -85,13 +88,14 @@ export default function Portada() {
         <section className="seccion espacios panel-scroll" aria-labelledby="espacios-titulo">
           <div className="ancho dos-columnas invertidas">
             <div className="seccion-texto" data-revelar>
+              <TreeDeciduous className="icono-seccion" size={30} aria-hidden="true" />
               <h2 id="espacios-titulo">Del salón al jardín</h2>
               <p className="introduccion">Elegí la carta en el salón o compartí unas picadas en el jardín.</p>
               <dl className="momentos">
-                <div><dt>Almuerzo ejecutivo</dt><dd>De lunes a viernes al mediodía.</dd></div>
-                <div><dt>Buffet de domingo</dt><dd>Los domingos al mediodía.</dd></div>
+                <div><dt><Clock3 size={17} aria-hidden="true" />Almuerzo ejecutivo</dt><dd>De lunes a viernes al mediodía.</dd></div>
+                <div><dt><ChefHat size={17} aria-hidden="true" />Buffet de domingo</dt><dd>Los domingos al mediodía.</dd></div>
               </dl>
-              <a className="enlace-editorial" href="https://laroca.com.py/sobre/">Más sobre La Roca</a>
+              <a className="enlace-editorial" href="https://laroca.com.py/sobre/"><ExternalLink size={16} aria-hidden="true" />Más sobre La Roca</a>
             </div>
             <FotoEditorial clase="foto-jardin" src="/jardin.jpg" alt="Mesa servida en un jardín de restaurante" />
           </div>
@@ -101,9 +105,10 @@ export default function Portada() {
         <section className="reservas panel-scroll" aria-labelledby="reservas-titulo">
           <div className="ancho dos-columnas">
             <div className="seccion-texto" data-revelar>
+              <CalendarDays className="icono-seccion" size={30} aria-hidden="true" />
               <h2 id="reservas-titulo">Una mesa en La Roca</h2>
               <p className="introduccion">Elegí cuándo querés venir. Prepará tu solicitud y enviala por WhatsApp para consultar disponibilidad.</p>
-              <a className="enlace-editorial enlace-reserva" href={reserva}>Formulario oficial de reservas</a>
+              <a className="enlace-editorial enlace-reserva" href={reserva}><ExternalLink size={16} aria-hidden="true" />Formulario oficial de reservas</a>
             </div>
             <div className="panel-formulario" data-revelar><FormularioReserva /></div>
           </div>
@@ -113,9 +118,10 @@ export default function Portada() {
         <section className="seccion eventos panel-scroll" aria-labelledby="eventos-titulo">
           <div className="ancho dos-columnas invertidas">
             <div className="seccion-texto" data-revelar>
+              <PartyPopper className="icono-seccion" size={30} aria-hidden="true" />
               <h2 id="eventos-titulo">Eventos en La Roca</h2>
               <p className="introduccion">Elegí una fecha tentativa y mandá tu consulta al equipo de eventos.</p>
-              <a className="enlace-editorial enlace-reserva" href="mailto:eventos@laroca.com.py">eventos@laroca.com.py</a>
+              <a className="enlace-editorial enlace-reserva" href="mailto:eventos@laroca.com.py"><Mail size={16} aria-hidden="true" />eventos@laroca.com.py</a>
             </div>
             <div className="panel-formulario" data-revelar><ContactoEventos demo={process.env.CONTACT_DELIVERY !== "brevo"} /></div>
           </div>
@@ -125,6 +131,7 @@ export default function Portada() {
         <section className="seccion visita panel-scroll" aria-labelledby="visita-titulo">
           <div className="ancho dos-columnas visita-interior">
             <div className="seccion-texto" data-revelar>
+              <MapPin className="icono-seccion" size={30} aria-hidden="true" />
               <h2 id="visita-titulo">Encontranos en Asunción</h2>
               <address>Bulnes 780, entre Lillo y España</address>
               <div className="acciones">
@@ -150,16 +157,16 @@ export default function Portada() {
           </div>
           <nav aria-label="Explorá La Roca">
             <h2>Explorá</h2>
-            <a href="#carta">La carta</a>
-            <a href="#espacios">Salón y jardín</a>
-            <a href="#reservas">Reservas</a>
-            <a href="#eventos">Eventos</a>
+            <a href="#carta"><BookOpen size={16} aria-hidden="true" />La carta</a>
+            <a href="#espacios"><TreeDeciduous size={16} aria-hidden="true" />Salón y jardín</a>
+            <a href="#reservas"><CalendarDays size={16} aria-hidden="true" />Reservas</a>
+            <a href="#eventos"><PartyPopper size={16} aria-hidden="true" />Eventos</a>
           </nav>
           <nav aria-label="Contacto de La Roca">
             <h2>Contacto</h2>
-            <a href={telefono}>+595 21 600 311</a>
-            <a href="mailto:eventos@laroca.com.py">eventos@laroca.com.py</a>
-            <a href="#visita">Bulnes 780, Asunción</a>
+            <a href={telefono}><Phone size={16} aria-hidden="true" />+595 21 600 311</a>
+            <a href="mailto:eventos@laroca.com.py"><Mail size={16} aria-hidden="true" />eventos@laroca.com.py</a>
+            <a href="#visita"><MapPin size={16} aria-hidden="true" />Bulnes 780, Asunción</a>
           </nav>
         </div>
         <p className="ancho firma">Demo privada de eien innovations tech · Imágenes ilustrativas</p>

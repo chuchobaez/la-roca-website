@@ -1,15 +1,15 @@
 "use client";
 
-import { Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { BookOpen, CalendarDays, Home, Mail, MapPin, Menu, PartyPopper, Phone, TreeDeciduous, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const enlaces = [
-  ["#inicio", "Inicio"],
-  ["#carta", "La carta"],
-  ["#espacios", "Salón y jardín"],
-  ["#reservas", "Reservas"],
-  ["#eventos", "Eventos"],
-  ["#visita", "Ubicación"],
+  ["#inicio", "Inicio", Home],
+  ["#carta", "La carta", BookOpen],
+  ["#espacios", "Salón y jardín", TreeDeciduous],
+  ["#reservas", "Reservas", CalendarDays],
+  ["#eventos", "Eventos", PartyPopper],
+  ["#visita", "Ubicación", MapPin],
 ] as const;
 
 export default function MenuLateral({ mapa, telefono }: { mapa: string; telefono: string }) {
@@ -79,11 +79,11 @@ export default function MenuLateral({ mapa, telefono }: { mapa: string; telefono
             <button type="button" className="menu-cerrar" aria-label="Cerrar menú" onClick={() => cerrar()}><X size={24} aria-hidden="true" /></button>
           </div>
           <nav className="menu-enlaces" aria-label="Menú lateral">
-            {enlaces.map(([destino, nombre]) => <a key={destino} href={destino} onClick={(evento) => {
+            {enlaces.map(([destino, nombre, Icono]) => <a key={destino} href={destino} onClick={(evento) => {
               if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
               evento.preventDefault();
               cerrar(destino);
-            }}>{nombre}</a>)}
+            }}><Icono size={21} aria-hidden="true" />{nombre}</a>)}
           </nav>
           <div className="menu-pie">
             <h3>Contacto</h3>

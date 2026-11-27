@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Mail } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import { hoyEnAsuncion } from "../lib/visita";
 
 export default function ContactoEventos({ demo }: { demo: boolean }) {
@@ -56,7 +56,7 @@ export default function ContactoEventos({ demo }: { demo: boolean }) {
       <label>Contanos qué estás organizando<textarea name="mensaje" rows={3} minLength={10} maxLength={1200} required /></label>
       <div hidden><label>Sitio web<input name="sitio" tabIndex={-1} autoComplete="off" /></label></div>
       {demo && <p className="formulario-nota">Modo demo. Usá datos ficticios.</p>}
-      <button className="boton boton-oscuro" type="submit" disabled={enviando}>{enviando ? "Procesando…" : demo ? "Probar consulta" : "Enviar consulta"}</button>
+      <button className="boton boton-oscuro" type="submit" disabled={enviando}><Send size={18} aria-hidden="true" />{enviando ? "Procesando…" : demo ? "Probar consulta" : "Enviar consulta"}</button>
       {estado.texto && <p className="formulario-estado" data-error={estado.error || undefined} role="status">{estado.texto}</p>}
     </form>
   );

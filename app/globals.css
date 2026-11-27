@@ -448,3 +448,123 @@ html:has(.menu-lateral[open]) { overflow: hidden; }
     to { opacity: 0; transform: translateY(-7px); }
   }
 }
+
+.cabecera-accesos a, .pie nav a, .enlace-editorial, .categorias button,
+.momentos dt, .nota-portada { display: inline-flex; align-items: center; gap: .45rem; }
+.menu-enlaces a { gap: .7rem; }
+a > svg, button > svg, .momentos dt > svg, .nota-portada > svg { flex: none; }
+.icono-seccion { margin-bottom: .65rem; color: var(--acento); }
+.reservas .icono-seccion { color: #f2bd95; }
+
+.vapor-cursor {
+  position: fixed;
+  inset: auto;
+  z-index: 30;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+.vapor-cursor svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--claro);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px var(--tinta)) drop-shadow(0 1px 1px var(--tinta));
+}
+
+@media (any-pointer: fine) {
+  body { cursor: url("/cursor-cocina.svg") 2 2, auto; }
+  a[href], button:not(:disabled) { cursor: url("/cursor-cocina.svg") 2 2, pointer; }
+  :is(input, textarea, [contenteditable="true"], [contenteditable="plaintext-only"]) { cursor: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:is(:hover, :focus-visible) > svg,
+  button:not(:disabled):is(:hover, :focus-visible) > svg,
+  .seccion-texto:is(:hover, :focus-within) > .icono-seccion,
+  .momentos dt:hover > svg {
+    animation: gesto-icono .42s ease-out;
+  }
+  :is(a, button):is(:hover, :focus-visible) > :is(.lucide-map-pin, .lucide-calendar-days),
+  .seccion-texto:is(:hover, :focus-within) > :is(.lucide-map-pin, .lucide-calendar-days) {
+    animation-name: salto-icono;
+  }
+
+  @keyframes gesto-icono {
+    32% { transform: translateY(-2px) rotate(-13deg) scale(1.13); }
+    66% { transform: rotate(8deg); }
+  }
+  @keyframes salto-icono {
+    40% { transform: translateY(-4px); }
+    72% { transform: scale(1.1, .85); }
+  }
+}
+
+.reserva-pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--linea);
+  color: #6d5d4c;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.reserva-pasos li { display: flex; align-items: center; gap: .4rem; }
+.reserva-pasos span {
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: #e8dcc9;
+}
+.reserva-pasos [aria-current="step"] { color: var(--acento); }
+.reserva-pasos [aria-current="step"] span { background: var(--acento); color: var(--claro); }
+.reserva-seleccion { color: #6d5d4c; font-size: .9rem; }
+.calendario-reserva {
+  padding: .65rem;
+  border: 1px solid var(--linea);
+  border-radius: .45rem;
+  background: #fffbf4;
+}
+.calendario-mes { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; gap: .35rem; }
+.calendario-mes p { text-align: center; text-transform: capitalize; font-weight: 700; color: var(--acento); }
+.calendario-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .15rem; text-align: center; }
+.calendario-dias abbr { padding: .5rem 0 .3rem; font-size: .78rem; text-decoration: none; text-transform: capitalize; color: #6d5d4c; }
+.calendario-mes button, .calendario-dias button, .reserva-horas button {
+  display: grid;
+  place-items: center;
+  justify-self: stretch;
+  min-height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  font-variant-numeric: tabular-nums;
+}
+.calendario-reserva button:focus-visible { outline-offset: -3px; }
+.calendario-reserva button:disabled { opacity: .46; cursor: default; }
+.calendario-dias [aria-current="date"], .reserva-horas button { border-color: var(--linea); }
+.calendario-reserva button:hover:not(:disabled), .reserva-horas button:hover { background: #e8dcc9; }
+.calendario-dias button[aria-pressed="true"], .reserva-horas button[aria-pressed="true"] {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--claro);
+}
+.reserva-horas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.reserva-horas button { background: #fffbf4; font-weight: 650; }
+.reserva-hora-manual, .reserva-datos { min-width: 0; }
+.reserva-hora-manual { display: grid; grid-template-columns: repeat(2, minmax(0, 6rem)); gap: .6rem; }
+.reserva-hora-manual legend { margin-bottom: .45rem; font-size: .9rem; }
+.reserva-datos:not([hidden]) { display: grid; gap: .9rem; }
+.reserva-datos > label:first-child { max-width: 9rem; }
+.reserva-acciones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.reserva-acciones .boton-oscuro { margin-inline-start: auto; }
+.reserva-atras { border-color: var(--linea); }
+.reserva-atras:hover { background: #e8dcc9; }
