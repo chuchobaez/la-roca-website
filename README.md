@@ -13,7 +13,7 @@ La referencia de diseño fue [Din Tai Fung, People’s Voice de los Webby 2025 e
 
 ## Video de portada
 
-[Asado a fuego abierto, de Matias Luge](https://www.pexels.com/video/a-close-up-of-a-grill-with-meat-on-it-16834816/), bajo la [licencia de Pexels](https://www.pexels.com/license/). El video es ilustrativo y se carga desde Pexels. Si la conexión falla o está activado el movimiento reducido, se muestra la foto de respaldo.
+[Asado a fuego abierto, de Matias Luge](https://www.pexels.com/video/a-close-up-of-a-grill-with-meat-on-it-16834816/), bajo la [licencia de Pexels](https://www.pexels.com/license/). El video es ilustrativo. El servidor lo solicita a Pexels y el navegador lo descarga por completo antes de reproducirlo. La foto queda visible durante la descarga, si falla la conexión o al iniciar con movimiento reducido.
 
 
 ## Consultas por eventos

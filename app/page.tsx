@@ -8,6 +8,7 @@ import FormularioReserva from "../components/formulario-reserva";
 import ContactoEventos from "../components/contacto-eventos";
 import IconoWhatsApp from "../components/icono-whatsapp";
 import MenuLateral from "../components/menu-lateral";
+import SartenBienvenida from "../components/sarten-bienvenida";
 import { whatsapp } from "../lib/visita";
 
 const reserva = "https://laroca.com.py/reserva/";
@@ -25,6 +26,12 @@ export default function Portada() {
     <>
       <Revelado />
       <PanelesScroll />
+      <div className="bienvenida" aria-hidden="true">
+        <div className="bienvenida-marca">
+          <SartenBienvenida />
+          <Marca />
+        </div>
+      </div>
       <a className="salto" href="#contenido">Ir al contenido</a>
       <header className="cabecera">
         <div className="ancho cabecera-interior">

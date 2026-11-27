@@ -1,71 +1,116 @@
 "use client";
 
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
+import { LoaderCircle, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-
-const clipBrasas = "https://videos.pexels.com/video-files/16834816/16834816-uhd_3840_2160_30fps.mp4";
 
 export default function VideoPortada() {
   const video = useRef<HTMLVideoElement>(null);
-  const pedidoManual = useRef<boolean | undefined>(undefined);
-  const visible = useRef(true);
-  const [enMarcha, setEnMarcha] = useState(false);
+  const alternar = useRef<() => void>(() => {});
+  const [estado, cambiarEstado] = useState<"quieto" | "cargando" | "reproduciendo">("quieto");
   const [mostrarVideo, setMostrarVideo] = useState(false);
-  const [disponible, setDisponible] = useState(true);
-
-  function reproducir() {
-    const medio = video.current;
-    if (!medio) return;
-    if (!medio.getAttribute("src")) medio.src = clipBrasas;
-    void medio.play().catch(() => {});
-  }
 
   useEffect(() => {
     const medio = video.current;
     if (!medio) return;
     const preferencia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const ciclo = new AbortController();
+    let visible = true;
+    let pedidoManual: boolean | undefined;
+    let descargando = false;
+    let fallo = false;
+    let archivo: string | undefined;
+
+    function permitido() {
+      return (pedidoManual ?? !preferencia.matches) && visible && !document.hidden;
+    }
+
+    async function descargar() {
+      descargando = true;
+      cambiarEstado("cargando");
+      try {
+        const respuesta = await fetch("/api/video-portada", { signal: ciclo.signal });
+        if (!respuesta.ok) throw new Error("Video no disponible");
+
+        // Un blob solo está disponible después de recibir el último byte.
+        const clip = await respuesta.blob();
+        if (!clip.size) throw new Error("Video vacío");
+        if (ciclo.signal.aborted) return;
+
+        archivo = URL.createObjectURL(clip);
+        medio!.src = archivo;
+      } catch {
+        if (ciclo.signal.aborted) return;
+        fallo = true;
+      } finally {
+        descargando = false;
+        if (!ciclo.signal.aborted) {
+          cambiarEstado("quieto");
+          if (archivo) sincronizar();
+        }
+      }
+    }
 
     function sincronizar() {
-      const permitido = pedidoManual.current ?? !preferencia.matches;
-      if (permitido && visible.current && !document.hidden) reproducir();
-      else medio?.pause();
+      if (!permitido()) {
+        if (!medio!.paused) medio!.pause();
+        return;
+      }
+      if (archivo && medio!.paused) void medio!.play().catch(() => cambiarEstado("quieto"));
+      else if (!archivo && !descargando && !fallo) void descargar();
     }
 
     function cambiarPreferencia() {
-      pedidoManual.current = undefined;
+      pedidoManual = undefined;
+      if (preferencia.matches) setMostrarVideo(false);
       sincronizar();
+    }
+
+    function errorDeReproduccion() {
+      fallo = true;
+      if (archivo) URL.revokeObjectURL(archivo);
+      archivo = undefined;
+      setMostrarVideo(false);
+      cambiarEstado("quieto");
     }
 
     const observador = "IntersectionObserver" in window
       ? new IntersectionObserver(([entrada]) => {
-          visible.current = entrada.isIntersecting;
+          visible = entrada.isIntersecting;
           sincronizar();
         })
       : undefined;
 
+    alternar.current = () => {
+      if (!medio.paused || descargando) {
+        pedidoManual = false;
+        medio.pause();
+      } else {
+        pedidoManual = true;
+        fallo = false;
+        sincronizar();
+      }
+    };
+
     observador?.observe(medio);
+    medio.addEventListener("error", errorDeReproduccion);
     preferencia.addEventListener("change", cambiarPreferencia);
     document.addEventListener("visibilitychange", sincronizar);
     sincronizar();
 
     return () => {
+      ciclo.abort();
+      medio.removeEventListener("error", errorDeReproduccion);
       medio.pause();
+      medio.removeAttribute("src");
+      medio.load();
+      if (archivo) URL.revokeObjectURL(archivo);
       observador?.disconnect();
       preferencia.removeEventListener("change", cambiarPreferencia);
       document.removeEventListener("visibilitychange", sincronizar);
+      alternar.current = () => {};
     };
   }, []);
-
-  function alternar() {
-    if (enMarcha) {
-      pedidoManual.current = false;
-      video.current?.pause();
-    } else {
-      pedidoManual.current = true;
-      reproducir();
-    }
-  }
 
   return (
     <>
@@ -79,17 +124,17 @@ export default function VideoPortada() {
           loop
           playsInline
           preload="none"
-          onPlaying={() => { setEnMarcha(true); setMostrarVideo(true); }}
-          onPause={() => setEnMarcha(false)}
-          onError={() => { setMostrarVideo(false); setEnMarcha(false); setDisponible(false); }}
+          onPlaying={() => { cambiarEstado("reproduciendo"); setMostrarVideo(true); }}
+          onPause={() => cambiarEstado((actual) => actual === "reproduciendo" ? "quieto" : actual)}
         />
       </div>
-      {disponible && (
-        <button className="video-control" type="button" onClick={alternar}>
-          {enMarcha ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
-          <span>{enMarcha ? "Pausar video" : "Reproducir video"}</span>
-        </button>
-      )}
+      <button className="video-control" type="button" onClick={() => alternar.current()}>
+        {estado === "cargando" ? <LoaderCircle size={18} className="video-cargando" aria-hidden="true" />
+          : estado === "reproduciendo" ? <Pause size={18} aria-hidden="true" />
+          : <Play size={18} aria-hidden="true" />}
+        <span>{estado === "cargando" ? "Video cargando · Omitir reproducción"
+          : estado === "reproduciendo" ? "Pausar video" : "Reproducir video"}</span>
+      </button>
     </>
   );
 }
